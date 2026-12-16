@@ -10,6 +10,10 @@ A local CPU CNN workflow for FER2013-style image category labels, with strict va
 - The historical notebook reused the same held-out rows for validation and its reported test score; this version validates on PublicTest and reserves PrivateTest for a separate explicit command.
 - 20 tests, 94% statement coverage, including a test that captures which labels were used in fitting to exclude PrivateTest. No macro-F1, calibration, demographic fairness or subject-independent evaluation is claimed.
 
+![Development scores by epoch](docs/figures/fer-dev-curve.png)
+
+The recorded 5-epoch run of the original 32/64/64 architecture (`docs/original-objective-output.json`): development accuracy and macro F1 by epoch on 677 development rows. The 0.5067 accuracy quoted above comes from the separate full run on the reserved PrivateTest partition, a different protocol.
+
 ## Quickstart (fresh clone, about 5 minutes)
 
 Needs Python 3.11 or 3.12 (locked wheels have no 3.13+ build), internet for the first install/downloads, ~2 GB free RAM.
